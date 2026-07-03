@@ -1,22 +1,24 @@
-import React,{useState} from "react";
+import React,{useState, useContext} from "react";
 import "./App.css";
 import BlogForm from "./blogForm";
 import BlogItem from "./BlogItem";
+import BlogContext from "./store/BlogContext";
 const App = () => {
   const [blogs, setBlogs] = useState([])
-  const blogsDataHandler=(blogdata)=>{
-        setBlogs([blogdata,...blogs])
-  }
-  const handleDelete=(idToDelete)=>{
-        const updatedBlogs = blogs.filter((ele)=> idToDelete!== ele.id)
-        setBlogs(updatedBlogs)
+  const [showForm, setShowForm] = useState(false)
+  const {editBlogData, setEditBlog} = useContext(BlogContext)
+  const showFormHandler=()=>{
+        setShowForm(!showForm)
+        if(showForm){
+          setEditBlog(null)
+        }
   }
   return (
     <div>
-      <h1>Your Blogs</h1>
-      <h2>Total Blogs:</h2>
-      <BlogForm onAddBlogsDataHandler={blogsDataHandler}/>
-      <BlogItem blog={blogs} onDelete={handleDelete}/>
+      <h1>Blog Websites</h1>
+      <button onClick={showFormHandler}>Add new blog</button>
+      {showForm && <BlogForm onShowForm={showFormHandler} editBlogData={editBlogData} />}
+      <BlogItem onShowForm={showFormHandler} />
     </div>
   );
 };

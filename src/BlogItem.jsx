@@ -1,9 +1,15 @@
-import React from "react";
+import React,{useContext} from "react";
 import "./BlogItem.css";
+import BlogContext from "./store/BlogContext";
 const BlogItem = (props) => {
+  const blogContext = useContext(BlogContext);
+  const editBlogHandler=(id)=>{
+    blogContext.editBlog(id)
+    props.onShowForm()
+  }
   return (
     <div className="item">
-      {props.blog.map((element) => (
+      {blogContext.blogs.map((element) => (
         <div>
           <h3>{element.title}</h3>
           <img
@@ -11,8 +17,12 @@ const BlogItem = (props) => {
             style={{ width: "280px", height: "auto" }}
           ></img>
           <p>{element.description}</p>
-          <button type="reset">Edit Blog</button>
-          <button onClick={()=>props.onDelete(element.id)}>Delete Blog</button>
+          <button type="button" onClick={() => editBlogHandler(element.id)}>
+            Edit Blog
+          </button>
+          <button type="button" onClick={()=>blogContext.deleteBlog(element.id)}>
+            Delete Blog
+          </button>
         </div>
       ))}
     </div>
